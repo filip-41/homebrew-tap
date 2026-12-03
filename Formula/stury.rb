@@ -1,29 +1,29 @@
 class Stury < Formula
-  desc "Query engine and lossless editing tool for jq filters across eleven formats"
+  desc "Query, schema, and lossless edit tool for 12+ formats (jq + JSONPath)"
   homepage "https://github.com/filip-41/stury"
-  version "0.2.1"
+  version "0.3.0"
   license "MIT"
 
   on_macos do
     depends_on macos: :sequoia
     on_arm do
-      url "https://github.com/filip-41/stury/releases/download/v0.2.1/stury-0.2.1-darwin-arm64.tar.gz"
-      sha256 "0d252ab649caef8972c7f836a4fde3420e32e896813cad71afb7e53777a12fd6"
+      url "https://github.com/filip-41/stury/releases/download/v0.3.0/stury-0.3.0-darwin-arm64.tar.gz"
+      sha256 "1d269ef947cd20d47a2cd2d4e4104feb5dfd28c31140a75d443eb1b8176e8f98"
     end
     on_intel do
-      url "https://github.com/filip-41/stury/releases/download/v0.2.1/stury-0.2.1-darwin-amd64.tar.gz"
-      sha256 "adf7af921b14ddc5608c857e0b88c16347f81743881c092a572dd730b60333dd"
+      url "https://github.com/filip-41/stury/releases/download/v0.3.0/stury-0.3.0-darwin-amd64.tar.gz"
+      sha256 "141a7d84434c45f08ae3a232fccd83c310504acbbc961742aecf8b6f4fd22a3d"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/filip-41/stury/releases/download/v0.2.1/stury-0.2.1-linux-arm64.tar.gz"
-      sha256 "87b7e65c60ed33d53f5c90c0acbab2b2b0e098f7d39e0776b2b80ac56e7a913f"
+      url "https://github.com/filip-41/stury/releases/download/v0.3.0/stury-0.3.0-linux-arm64.tar.gz"
+      sha256 "22418c90c3697ef1bbd23bd57d8b14cc1fb4bd174aa818bdc2b2409bb1a80556"
     end
     on_intel do
-      url "https://github.com/filip-41/stury/releases/download/v0.2.1/stury-0.2.1-linux-amd64.tar.gz"
-      sha256 "c71c3b913d94fa0f55f7dcdd8525779fce8f4a1fcd80e93df185abe7a578c3eb"
+      url "https://github.com/filip-41/stury/releases/download/v0.3.0/stury-0.3.0-linux-amd64.tar.gz"
+      sha256 "59cfa32873a002004ccfda1d499c4edea04ffc773d33c37d99d54bf63b4b28e2"
     end
   end
 
@@ -35,5 +35,6 @@ class Stury < Formula
   test do
     assert_equal "stury-#{version}", shell_output("#{bin}/stury --version").strip
     assert_equal "2", pipe_output("#{bin}/stury .a", '{"a":2}').strip
+    assert_equal "2", pipe_output("#{bin}/stury --jsonpath '$.a'", '{"a":2}').strip
   end
 end
