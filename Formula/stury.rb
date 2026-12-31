@@ -1,29 +1,29 @@
 class Stury < Formula
-  desc "Query, schema, and lossless edit tool for 20 formats (sq, jq, SQL, JSONPath)"
+  desc "Query, schema, and lossless edit tool for 30 formats (sq, jq, SQL, JSONPath)"
   homepage "https://github.com/filip-41/stury"
-  version "0.7.0"
+  version "0.7.1"
   license "MIT"
 
   on_macos do
     depends_on macos: :big_sur
     on_arm do
-      url "https://github.com/filip-41/stury/releases/download/v0.7.0/stury-0.7.0-macos-aarch64.tar.gz"
-      sha256 "4c1480f277a835379cb693af4e92569f34e4a8f542c7202340072c6681166ddc"
+      url "https://github.com/filip-41/stury/releases/download/v0.7.1/stury-0.7.1-macos-aarch64.tar.gz"
+      sha256 "f8e3d81d57cdd3364d73b8717396bba4d5fde50949f800d629aef694cbaa2607"
     end
     on_intel do
-      url "https://github.com/filip-41/stury/releases/download/v0.7.0/stury-0.7.0-macos-x86_64.tar.gz"
-      sha256 "0842d786a9f11220ceae64149693dc6042d8ef090d0647bc65fee4acd16bec1b"
+      url "https://github.com/filip-41/stury/releases/download/v0.7.1/stury-0.7.1-macos-x86_64.tar.gz"
+      sha256 "debef18fcf82af9b839a5457fc19a50763ab8ccab639bcfc579d283ef7c3939e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/filip-41/stury/releases/download/v0.7.0/stury-0.7.0-linux-aarch64.tar.gz"
-      sha256 "14663d3b2cdfde18c78e7093bead436a24646b8428a17775d5ada5911348eeac"
+      url "https://github.com/filip-41/stury/releases/download/v0.7.1/stury-0.7.1-linux-aarch64.tar.gz"
+      sha256 "fcd98c0023cd15316d54894ae2e50b8ff927f32042dcb4b8f72efb795074d69b"
     end
     on_intel do
-      url "https://github.com/filip-41/stury/releases/download/v0.7.0/stury-0.7.0-linux-x86_64.tar.gz"
-      sha256 "a83818caad6d1cb7086dd3b9f44696918b78f4015eb214d1374a6a5fd1e09187"
+      url "https://github.com/filip-41/stury/releases/download/v0.7.1/stury-0.7.1-linux-x86_64.tar.gz"
+      sha256 "f7b6dc2ee730118d7106e4294ad96b54727fab853a49116a05048ba25577f652"
     end
   end
 
